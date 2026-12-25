@@ -1,3 +1,4 @@
+
 from flask import Flask, render_template, request, redirect
 import sqlite3
 
@@ -160,24 +161,4 @@ create_table()
 if __name__ == "__main__":
     app.run(debug=True)
 
-@app.route("/update_status/<int:student_id>", methods=["POST"])
-def update_status(student_id):
-    conn = get_db()
 
-    student = conn.execute(
-        "SELECT placed FROM students WHERE id = ?",
-        (student_id,)
-    ).fetchone()
-
-    if student:
-        new_status = 0 if student["placed"] == 1 else 1
-
-        conn.execute(
-            "UPDATE students SET placed = ? WHERE id = ?",
-            (new_status, student_id)
-        )
-
-        conn.commit()
-
-    conn.close()
-    return redirect("/")
